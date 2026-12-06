@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>Центр уведомлений</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">↗</span> Центр уведомлений</a>
+      <span class="mode"><span aria-hidden="true"></span>{{ 'Демонстрационный режим' if demo else 'Реальная отправка' }}</span>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Уведомления</h1>
+      <p>{{ 'В демонстрационном режиме операции записываются в журнал без доставки получателю.' if demo else 'Отправляйте сообщения по электронной почте и в Telegram.' }}</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="create-title">
+        <h2 id="create-title">Новое уведомление</h2>
+        <form id="notification">
+          <fieldset>
+            <legend>Канал отправки</legend>
+            <div class="channels">
+              <label><input type="radio" name="channel" value="email" checked><span><b aria-hidden="true">✉</b> Электронная почта</span></label>
+              <label><input type="radio" name="channel" value="telegram"><span><b aria-hidden="true">↗</b> Telegram</span></label>
+            </div>
+          </fieldset>
+          <label class="field" for="recipient">Получатель</label>
+          <input id="recipient" name="recipient" type="email" maxlength="254" placeholder="name@example.com" required aria-describedby="recipient-help">
+          <small id="recipient-help" hidden>Числовой chat ID или @имя канала, доступного боту.</small>
+          <div id="subject-group">
+            <label class="field" for="subject">Тема письма</label>
+            <input id="subject" name="subject" maxlength="160" placeholder="Например, заказ передан в доставку" required>
+          </div>
+          <div class="message-label"><label class="field" for="message">Сообщение</label><span id="counter" aria-hidden="true">0 / 4000</span></div>
+          <textarea id="message" name="message" rows="5" maxlength="4000" placeholder="Введите текст уведомления" required></textarea>
+          <label class="field" for="attachment">Вложение <small>до 10 МБ</small></label>
+          <input type="file" id="attachment" name="attachment">
+          <div class="actions"><button id="submit" type="submit">Отправить <span aria-hidden="true">↗</span></button></div>
+          <p id="result" role="status" hidden></p>
+        </form>
+      </section>
+      <section class="panel journal" aria-labelledby="journal-title">
+        <div class="journal-head"><h2 id="journal-title">Журнал отправки</h2><button id="refresh" type="button" class="secondary">Обновить</button></div>
+        <p id="journal-state" class="empty" role="status">Загрузка журнала…</p>
+        <ol id="journal-list" hidden></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

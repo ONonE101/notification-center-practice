@@ -1,0 +1,14 @@
+[app]
+demo = true
+log_file = "data/notifications.jsonl"
+
+[smtp]
+host = ""
+port = 465
+security = "ssl"
+username = ""
+password = ""
+sender = ""
+
+[telegram]
+bot_token = ""
